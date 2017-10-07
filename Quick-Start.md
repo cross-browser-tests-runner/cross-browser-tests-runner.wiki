@@ -1,3 +1,11 @@
+- [Selenium Tests](#selenium-tests)
+- [JavaScript Unit Tests](#javascript-unit-tests)
+    - [Using In-built Native Runner](#using-in-buit-native-runner)
+    - [Using Testem](#using-testem)
+- [Common Steps](#common-steps)
+    - [BrowserStack](#browserstack)
+    - [SauceLabs](#saucelabs)
+
 ## Selenium Tests
 First do the following:
 - For BrowserStack, complete [BrowserStack common steps](#browserstack-1)
@@ -8,11 +16,11 @@ Replace `{platform}` in the following commands with one of: `browserstack`, `sau
 $ cp -r ./node_modules/cross-browser-tests-runner/samples/ samples/
 $ ./node_modules/.bin/cbtr-server --native-runner --config ./samples/cbtr-{platform}-selenium.json
 ```
-## JS Unit Tests
+## JavaScript Unit Tests
 For any of the following sections first do the following:
 - For BrowserStack, complete [BrowserStack common steps](#browserstack-1)
 - For SauceLabs, complete [SauceLabs common steps](#saucelabs-1)
-### Using Native Runner
+### Using In-built Native Runner
 Replace `{platform}` in the following commands with one of: `browserstack`, `saucelabs`.
 ```bash
 $ cp -r ./node_modules/cross-browser-tests-runner/samples/ samples/
