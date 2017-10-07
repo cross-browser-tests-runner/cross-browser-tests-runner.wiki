@@ -23,13 +23,33 @@ $ ./node_modules/.bin/cbtr-{platform}-update
 
 ## Aliases
 
-Cross-browser platforms use different names/acronyms for various browsers and operating systems. Cross-browser-tests-runner provides aliases such that when writing a test you can use a standard name e.g. `Internet Explorer` when it is referred to as `ie` by BrowserStack, and `internet explorer` by SauceLabs. While running your tests, the conversion into platform-specific names is internally done by cross-browser-tests-runner. This helps you avoid figuring out the browser/platform nomenclature per cross-browser testing platform.
+Cross-browser testing platforms use different names/acronyms for various browsers and operating systems. Cross-browser-tests-runner provides aliases such that when writing a test you can use a standard name e.g. `Internet Explorer` when it is referred to as `ie` by BrowserStack, and `internet explorer` by SauceLabs. While running your tests, the conversion into platform-specific names is internally done by cross-browser-tests-runner. This helps you avoid figuring out the browser/platform nomenclature per cross-browser testing platform.
 
 The mappings of aliases into their platform-specific names are available in the platform configuration files.
 
 ## JS and Selenium Browsers
 
-Some cross-browser platforms provide different browsers for JavaScript unit testing and Selenium testing. This is taken into account, and the configuration files store `JS` and `Selenium` browsers of each platform separately. This helps you avoid figuring out the details, and to write your tests you can refer to the configuration files directly.
+Some cross-browser testing platforms provide different browsers for JavaScript unit testing and Selenium testing. This is taken into account, and the configuration files store `JS` and `Selenium` browsers of each platform separately. This helps you avoid figuring out the details, and to write your tests you can refer to the configuration files directly.
 
 - `JS` browsers: for writing JavaScript unit tests using testing frameworks
 - `Selenium` browsers: for writing Selenium-based tests
+
+## Browser Versions vs Device Names
+
+Cross-browser testing platforms typically specify desktop and mobile browsers differently.
+
+For desktop browsers (accessed through Selenium) the following primary parameters are used:
+- OS
+- OS version
+- browser name
+- browser version
+
+For mobile browsers (accessed through Appium) the following primary parameters are used:
+- OS
+- OS version
+- browser name
+- device name
+
+So the parameters that differ are "browser version" and "device name". This design goes with the fact that on mobile platforms, mostly only the native browser is available to test and versions of native browsers are tied up with the mobile OS version, unlike a desktop OS where multiple versions of different browsers are made available for testing. Also, mobile testing includes testing on multiple devices unlike desktop testing.
+
+The configuration files organize the browser details data keeping this structure in mind.
