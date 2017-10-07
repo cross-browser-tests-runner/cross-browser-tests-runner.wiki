@@ -1,11 +1,14 @@
-Cross-browser testing platforms e.g. BrowserStack, SauceLabs etc. keep changing the browsers/platforms combinations they support. Some old ones may be removed from the platform, or some new ones would be added over time.
-
-To easily manage and adapt your tests to such changes, cross-browser-tests-runner has tools to fetch the supported browsers/platforms configuration of each testing platform and store them locally. The browsers/platforms specified in your tests are validated against the locally stored configuration files.
-
+- [Overview](#overview)
 - [Local Configuration Files](#local-configuration-files)
 - [Updating Configuration](#updating-configuration)
 - [Aliases](#aliases)
 - [JS and Selenium Browsers](#js-and-selenium-browsers)
+- [Browser Versions vs Device Names](#browser-versions-vs-device-names)
+
+## Overview
+Cross-browser testing platforms e.g. BrowserStack, SauceLabs etc. keep changing the browsers/platforms combinations they support. Some old ones may be removed from the platform, or some new ones would be added over time.
+
+To easily manage and adapt your tests to such changes, cross-browser-tests-runner has tools to fetch the supported browsers/platforms configuration of each testing platform and store them locally. The browsers/platforms specified in your tests are validated against the locally stored configuration files.
 
 ## Local Configuration Files
 
