@@ -23,6 +23,7 @@ $ ./node_modules/.bin/cbtr-server --native-runner --config ./samples/cbtr-{platf
 ```
 ### Using Testem
 > You need to have a `testem.json` with `src_files` or `test_page` setting.
+
 Replace `{platform}` in the following commands with one of: `browserstack`, `saucelabs`.
 ```bash
 $ ./node_modules/.bin/cbtr-quick-start -p {platform} -r testem
