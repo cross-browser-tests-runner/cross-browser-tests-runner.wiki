@@ -1,15 +1,12 @@
 ## Selenium Tests
-### BrowserStack
-Complete the [BrowserStack common steps](#browserstack-1), and then do the following to run few tests in your BrowserStack account:
+First do the following:
+- For BrowserStack, complete [BrowserStack common steps](#browserstack-1)
+- For SauceLabs, complete [SauceLabs common steps](#saucelabs-1)
+
+Replace `{platform}` in the following commands with one of: `browserstack`, `saucelabs`.
 ```bash
 $ cp -r ./node_modules/cross-browser-tests-runner/samples/ samples/
-$ ./node_modules/.bin/cbtr-server --native-runner --config ./samples/cbtr-browserstack-selenium.json
-```
-### SauceLabs
-Complete the [SauceLabs common steps](#saucelabs-1), and then do the following to run few tests in your SauceLabs account:
-```bash
-$ cp -r ./node_modules/cross-browser-tests-runner/samples/ samples/
-$ ./node_modules/.bin/cbtr-server --native-runner --config ./samples/cbtr-saucelabs-selenium.json
+$ ./node_modules/.bin/cbtr-server --native-runner --config ./samples/cbtr-{platform}-selenium.json
 ```
 ## JS Unit Tests
 For any of the following sections first do the following:
