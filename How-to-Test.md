@@ -81,13 +81,20 @@ See [Server](https://github.com/cross-browser-tests-runner/cross-browser-tests-r
 
 ### Using Testem
 
-Generate the Testem configuration file `testem.json` using [cbtr-testem-browserstack-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr-testem-browserstack-init) with the following command:
+Generate the Testem configuration file `testem.json` for your platform.
+
+Replace {platform} in the command below with one of: `browserstack`, `saucelabs`
 
 ```bash
-$ ./node_modules/.bin/cbtr-testem-browserstack-init --input <path-to-settings-file> --output <path-to-testem-json>
+$ ./node_modules/.bin/cbtr-testem-{platform}-init --input <path-to-settings-file> --output <path-to-testem-json>
 ```
 
 > It would overwrite `launchers` and `launch_in_ci` settings in an existing testem settings file
+
+See the following for details on platform-specific executable binaries for generating testem settings:
+
+- `BrowserStack`: [cbtr-testem-browserstack-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90browserstack%E2%80%90init)
+- `SauceLabs`: [cbtr-testem-saucelabs-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90saucelabs%E2%80%90init)
 
 Run the cross-browser-tests-runner server using the following command:
 
