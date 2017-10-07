@@ -1,4 +1,3 @@
-### cbtr-testem-browserstack-init
 ```bash
 $ ./node_modules/.bin/cbtr-testem-browserstack-init [--help|-h] [--input|-i <cbtr-settings-file>] [--output|-o <testem-settings-file>]
 
