@@ -2,6 +2,11 @@ Cross-browser testing platforms e.g. BrowserStack, SauceLabs etc. keep changing 
 
 To easily manage and adapt your tests to such changes, cross-browser-tests-runner has tools to fetch the supported browsers/platforms configuration of each testing platform and store them locally. The browsers/platforms specified in your tests are validated against the locally stored configuration files.
 
+- [Local Configuration Files](#local-configuration-files)
+- [Updating Configuration](#updating-configuration)
+- [Aliases](#aliases)
+- [JS and Selenium Browsers](#js-and-selenium-browsers)
+
 ## Local Configuration Files
 
 The `./node_modules/cross-browser-tests-runner/conf` directory contains these:
@@ -18,13 +23,13 @@ $ ./node_modules/.bin/cbtr-{platform}-update
 
 ## Aliases
 
-Cross-browser platforms use different names/acronyms for various browsers and operating systems. Cross-browser-tests-runner provides aliases such that when writing a test you can use a standard name e.g. "Internet Explorer" when it is referred to as "ie" by BrowserStack, and "internet explorer" by SauceLabs. While running your tests, the conversion into platform-specific names is internally done by cross-browser-tests-runner. This helps you avoid figuring out the browser/platform nomenclature per cross-browser testing platform.
+Cross-browser platforms use different names/acronyms for various browsers and operating systems. Cross-browser-tests-runner provides aliases such that when writing a test you can use a standard name e.g. `Internet Explorer` when it is referred to as `ie` by BrowserStack, and `internet explorer` by SauceLabs. While running your tests, the conversion into platform-specific names is internally done by cross-browser-tests-runner. This helps you avoid figuring out the browser/platform nomenclature per cross-browser testing platform.
 
 The mappings of aliases into their platform-specific names are available in the platform configuration files.
 
 ## JS and Selenium Browsers
 
-Some cross-browser platforms provide different browsers for JavaScript unit testing and Selenium testing. This is taken into account, and the configuration files store "JS" and "Selenium" browsers of each platform separately. This helps you avoid figuring out the details, and to write your tests you can refer to the configuration files directly.
+Some cross-browser platforms provide different browsers for JavaScript unit testing and Selenium testing. This is taken into account, and the configuration files store `JS` and `Selenium` browsers of each platform separately. This helps you avoid figuring out the details, and to write your tests you can refer to the configuration files directly.
 
-- "JS" browsers: for writing JavaScript unit tests using testing frameworks
-- "Selenium" browsers: for writing Selenium-based tests
+- `JS` browsers: for writing JavaScript unit tests using testing frameworks
+- `Selenium` browsers: for writing Selenium-based tests
