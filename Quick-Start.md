@@ -1,6 +1,6 @@
 - [Selenium Tests](#selenium-tests)
 - [JavaScript Unit Tests](#javascript-unit-tests)
-    - [Using In-built Native Runner](#using-in-buit-native-runner)
+    - [Using In-built Native Runner](#using-in-built-native-runner)
     - [Using Testem](#using-testem)
 - [Common Steps](#common-steps)
     - [BrowserStack](#browserstack)
