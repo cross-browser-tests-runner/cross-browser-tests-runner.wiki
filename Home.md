@@ -1,4 +1,4 @@
-![Cross-browser-tests-runner](https://avatars0.githubusercontent.com/u/28974385?v=4&s=120)
+![Cross-browser-tests-runner](https://avatars0.githubusercontent.com/u/28974385?v=4&s=100)
 
 Welcome to the cross-browser-tests-runner wiki!
 
