@@ -1,3 +1,5 @@
+![Cross-browser-tests-runner](https://avatars0.githubusercontent.com/u/28974385?v=4&s=200)
+
 Welcome to the cross-browser-tests-runner wiki!
 
 These should get your started with your testing:
