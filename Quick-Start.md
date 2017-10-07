@@ -1,20 +1,20 @@
 ## Selenium Tests
 ### BrowserStack
-Complete the [common steps](#quick-start-with-browserstack), and then do the following to run few tests in your BrowserStack account:
+Complete the [BrowserStack common steps](#browserstack-1), and then do the following to run few tests in your BrowserStack account:
 ```bash
 $ cp -r ./node_modules/cross-browser-tests-runner/samples/ samples/
 $ ./node_modules/.bin/cbtr-server --native-runner --config ./samples/cbtr-browserstack-selenium.json
 ```
 ### SauceLabs
-Complete the [common steps](#quick-start-with-saucelabs), and then do the following to run few tests in your SauceLabs account:
+Complete the [SauceLabs common steps](#saucelabs-1), and then do the following to run few tests in your SauceLabs account:
 ```bash
 $ cp -r ./node_modules/cross-browser-tests-runner/samples/ samples/
 $ ./node_modules/.bin/cbtr-server --native-runner --config ./samples/cbtr-saucelabs-selenium.json
 ```
 ## JS Unit Tests
 For any of the following sections first do the following:
-- For BrowserStack, complete [common steps](#quick-start-with-browserstack)
-- For SauceLabs, complete [common steps](#quick-start-with-saucelabs)
+- For BrowserStack, complete [BrowserStack common steps](#browserstack-1)
+- For SauceLabs, complete [SauceLabs common steps](#saucelabs-1)
 ### Using Native Runner
 Replace `{platform}` in the following commands with one of: `browserstack`, `saucelabs`.
 ```bash
@@ -31,12 +31,12 @@ $ ./node_modules/.bin/cbtr-server &
 $ testem ci
 ```
 ## Common Steps
-### Quick Start with BrowserStack
+### BrowserStack
 ```bash
 $ export BROWSERSTACK_USERNAME=<your-browserstack-username>
 $ export BROWSERSTACK_ACCESS_KEY=<your-browserstack-access-key>
 ```
-### Quick Start with SauceLabs
+### SauceLabs
 ```bash
 $ export SAUCE_USERNAME=<your-saucelabs-username>
 $ export SAUCE_ACCESS_KEY=<your-saucelabs-access-key>
