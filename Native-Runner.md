@@ -1,9 +1,90 @@
-## Native Runner
-The native test runner was included to provide easy [Code Coverage](#code-coverage) and [Failover](#failover) mechanism to counter different issues observed while building this tool, which were not possible to solve using third party runners/tools. It performs both JS and Selenium testing.
-### Test HTML Format
-A test HTML file used in testing with native runner needs to be in a specified format.
-#### For Jasmine 1.x
-Use the following sample and replace the annotated lines in the sample with your source and test javascript files.
+- [Overview](#overview)
+    - [Need for a tool like cross-browser-tests-runner](#need-for-a-tool-like-cross-browser-tests-runner)
+    - [Limitations of existing work](#limitations-of-existing-work)
+    - [What a cross-browser tester needs](#what-a-cross-browser-tester-needs)
+- [Features](#features)
+    - [Large Browser Coverage](#large-browser-coverage)
+    - [Code Coverage Collection](#code-coverage-collection)
+    - [JavaScript Unit and Selenium Testing](#javascript-unit-and-selenium-testing)
+    - [Monitoring of Tunnels](#monitoring-of-tunnels)
+    - [Test Results Reporting Retries](#test-results-reporting-retries)
+    - [Test Retries](#test-retries)
+- [JavaScript Unit Testing](#javascript-unit-testing)
+    - [Test HTML](#test-html)
+        - [Jasmine 1.x](#jasmine-1x)
+- [Selenium Testing](#selenium-testing)
+    - [Test Script](#test-script)
+        - [Sample](#sample)
+        - [Structure](#structure)
+
+## Overview
+### Need for a tool like cross-browser-tests-runner
+
+The beginning idea for cross-browser-tests-runner was to help make JavaScript testing using cross-browser testing platforms easy. It was seen that several JavaScript test runners like Testem exist; however, they do not naturally extend to cross-browser testing platforms. And, the work to integrate different test runners with different cross-browser testing platforms is very fragmented, and that creates a steep learning curve if experimenting/working with multiple platforms and tests runners is required.
+
+So how if there was one tool that enables you to pick any of your favorite test runners and test on any of your favorite cross-browser testing platforms? That's what cross-browser-tests-runner aims to be.
+
+### Limitations of existing work
+
+However; as work on integrating existing test runners was taken up, several limitations were found:
+
+- Testem's instrumented JavaScript does not work on older browsers, starting with assumptions of JSON object being available in the browser (not true with older browsers). Experiments showed that a risky and major rewrite of the injected code would be required.
+- BrowserStack's own runner called browserstack-runner does work on older browsers; but does not have a proxy/bypass mechanism like Testem, so it's not possible to send client-side code coverage data to the test server and store it.
+- For local testing, each cross-browser testing platform uses tunnels. It was seen with BrowserStack that tunnel processes die often, which means that the test results would not reach to the test server even if a client browser sends it, so completion of the test cannot be detected. There is no tool that works around such issues specific to cross-browser testing platforms.
+
+### What a cross-browser tester needs
+
+Essentially, a serious and purist cross-browser tester needs a solution that:
+
+- takes care of the complete testing workflow taking the state machine and undocumented/unknown/stability issues of a cross-browser testing platforms into account
+- does not cause limitations on browser coverage
+- supports essential testing features like code coverage, and
+- includes fail-over mechanisms to account for errors
+
+It was seen that modifying existing third-party solutions to include all of above can be difficult. This is where the in-built test runner - called Native Runner - was born.
+
+## Features
+### Large Browser Coverage
+
+The code injected by Native Runner works on oldest browsers like Internet Explorer 6, and Android 1.5.
+
+### Code Coverage Collection
+
+If your JavaScript source is instrumented using a tool like Istanbul, the coverage data collected on the browser is automatically sent to Native Runner, which stores it into `coverage/` directory in your project's root.
+
+You can use Istanbul or any other compatible tools to generate code coverage reports, and upload the coverage data to services like https://codecov.io, https://coveralls.io and others.
+
+### JavaScript Unit and Selenium Testing
+
+With versions 0.4.0+, Native Runner supports both. For Selenium testing, it abstracts various details for you so you can focus on writing test code alone.
+
+### Monitoring of Tunnels
+
+BrowserStack tunnels die due to undocumented/unknown issues. Native Runner monitors tunnels created across all platforms and restarts those that die.
+
+With 0.5.0+ this functionality has been moved to the Platform library layer, so this happens even for testing with third party test runners like Testem.
+
+### Test Results Reporting Retries
+
+Native Runner's injected code includes a retry with exponential back-off mechanism that tries to recover from failures that occur when tunnels die, exploiting the tunnel monitoring mechanism described above.
+
+Since this is done by code injected by Native Runner, this is not available with third party test runners.
+
+### Test Retries
+
+Sometimes, test result reporting fails even with all above mechanisms in place. Native Runner retries tests for which no results were reported if a non-zero `retries` parameter is provided in [Settings File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File).
+
+## JavaScript Unit Testing
+### Test HTML
+
+Unlike Testem that generates the test HTML, one needs to write a test HTML file when using Native Runner. Following sections provide samples that show the structure the test HTML file needs to have.
+
+A test can use more than test HTML files. The `test_file` parameter in [Settings File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File) specified test HTML file(s) to use.
+
+#### Jasmine 1.x
+
+Use the following sample and replace the annotated lines in the sample with your source and test JavaScript files.
+
 ```html
 <!doctype html>
 <html>
@@ -21,10 +102,10 @@ Use the following sample and replace the annotated lines in the sample with your
       }
     })()
   </script>
-  <!-- start of app and test code -->
+  <!-- start of your app and test code -->
   <script src="../../js/src/app.js"></script>
   <script src="../../js/tests/jasmine/test.js"></script>
-  <!-- end of app and test code -->
+  <!-- end of your app and test code -->
   <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/jasmine/1.3.1/jasmine.css">
 </head>
 <body>
@@ -32,7 +113,15 @@ Use the following sample and replace the annotated lines in the sample with your
 </body>
 </html>
 ```
-### Test Script Contents
+
+## Selenium Testing
+### Test Script
+
+For Selenium Testing, one needs to write the test code in a file and provide its path in `test_script` parameter in [Settings File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File).
+
+#### Sample
+The following sample shows the structure of a test script file.
+
 ```javascript
 'use strict'
 
@@ -51,25 +140,17 @@ exports.decider = (driver, webdriver) => {
   return Promise.resolve(true)
 }
 ```
-Above is an example Selenium test script. It exports two functions as shown above:
+
+#### Structure
+
+A test script exports two functions:
+
 - `script` **required**: This implements the test script functionality.
 - `decider` *optional*: This decides whether the test succeeded or failed.
 
 Arguments provided to both functions:
-- `driver`: This is the thenable web driver instance created by Builder. See [Selenium documentation](http://seleniumhq.github.io/selenium/docs/api/javascript/module/selenium-webdriver/index_exports_ThenableWebDriver.html).
+
+- `driver`: This is the `thenable` web driver instance created by Builder. See [Selenium documentation](http://seleniumhq.github.io/selenium/docs/api/javascript/module/selenium-webdriver/index_exports_ThenableWebDriver.html).
 - `webdriver`: This is the handle obtained with ```javascript require('selenium-webdriver')```
 
 Both functions must return a `Promise` or `thenable`. See the [Selenium documentation](http://seleniumhq.github.io/selenium/docs/api/javascript/module/selenium-webdriver/index_exports_ThenableWebDriver.html).
-### Code Coverage
-If your JavaScript source is instrumented using a tool like Istanbul, the coverage data collected on the browser is automatically sent and stored into `coverage/` in your project's root, when using native runner. You can use Istanbul or any other compatible tool to generate lcov or other format reports, and upload to services like https://codecov.io, https://coveralls.io and others.
-## Failover
-### Platform tools instability
-BrowserStack tunnels have been seen to die because of undocumented and unresolved issues. This messes up local testing as sometimes the tests cannot be loaded, or results cannot be sent back.
-
-The BrowserStack platform code in cross-browser-tests-runner includes monitoring of tunnel processes and restarts any that die.
-### Test results reporting retries
-Test results and code coverage data sending fails if tunnels die. As seen in above section, a mechanism of restarting tunnels is in place. This is exploited by a retry with exponential backoff mechanism used for reporting test results that maximises the possibility of reporting to reach the server.
-
-Such behavior is possible with our own code that is "instrumented" in your tests runtime when using [native runner](#native-runner). It's not possible to have such behavior when using testem or other tools because they have their own instrumented code.
-### Test retries
-Sometimes, tests fail even with above mechanisms in place. In the case of [native nunner](#native-runner), a test retry mechanism has been put in place. The number of retries can be controlled through [cbtr.json](#cbtrjson). This has been seen to improve on test failures as well.
