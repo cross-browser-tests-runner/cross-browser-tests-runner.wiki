@@ -1,22 +1,47 @@
-## Server
-The cross-browser-tests-runner server helps creating and managing tests and their state.
-### As Native Runner
-```bash
-$ ./node_modules/.bin/cbtr-server --native-runner [--config path/to/cbtr.json]
-```
-In following cases the server runs all tests and exits once completed:
-- JS testing browsers and [test_file](#test_file) settings are provided in input [cbtr.json](#cbtrjson)
-- Selenium testing browsers, [test_file](#test_file), and [test_script](#test_script) settings are provided in input [cbtr.json](#cbtrjson)
+- [Overview](#overview)
+- [Modes](#modes)
+    - [Third Party Test Runners](#third-party-test-runners)
+    - [Native Runner](#native-runner)
+        - [Debugging Mode](#debugging-mode)
+        - [CI Mode](#ci-mode)
+- [Usage](#usage)
+    - [Important Options](#important-options)
 
-If none of the above conditions are met with, it would keep running, listening on the specified/default port in the config, and this mode can be used to debug/test using a local browser. For example, if the server is listening on `7982` port on host `127.0.0.1`, and a test file `tests.html` exists at root of your project/repository, the following URL can be opened in a local browser: `http://127.0.0.1:7982/tests.html`.
+## Overview
 
-### For Other Runners
+Cross-browser-tests-runner uses a server written using express that manages testing state and processes.
+
+## Modes
+### Third Party Test Runners
+
 ```bash
 $ ./node_modules/.bin/cbtr-server
 ```
-It would keep running in foreground, waiting for tests to be run by the test runner used e.g. Testem.
-### Usage
+
+The server would run and keep waiting. Hooks are provided that bind a third party test runner like Testem with the interfaces provided by the server to create and manage tests. See [Testing using Testem](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/How-to-Test#using-testem) for an example of how to use this mode.
+
+### Native Runner
+
+Please see [Native Runner](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Native-Runner) for details on this home-grown tests runner.
+
 ```bash
+$ ./node_modules/.bin/cbtr-server --native-runner [--config <path-to-settings-file>]
+```
+
+#### Debugging Mode
+
+If the `--config` option is not provided, or there are no browsers/testing information specified in the settings file mentioned, the server would keep running. A user then can open test HTML files on a local browser. In this mode, you can debug your tests before running the tests on a cross-browser testing platform. For example, if the server is listening on port `7982`, and `tests.html` exists in the root directory of your project, you can open `http://127.0.0.1:7982/tests.html` in a local browser.
+
+#### CI Mode 
+
+The server runs all the tests and exits if the following are provided in the input settings file:
+
+- JS browsers and `test_file` parameters, or
+- Selenium browsers, `test_file`, and `test_script` parameters
+
+## Usage
+
+```
 $ ./node_modules/.bin/cbtr-server [--help|-h] [--config|-c <config-file>] [--native-runner|-n] [--errors-only|-e] [--omit-traces|-o] [--error-reports-only|-E] [--omit-report-traces|-O]
 
 Defaults:
@@ -36,3 +61,14 @@ Options:
  error-reports-only  (native runner only) report only the error specs from browser
  omit-report-traces  (native runner only) do not include stack traces in reports sent by browser
 ```
+
+### Important Options
+
+> Please note that all of the following apply to native runner mode only
+
+- `errors-only`: use this if you are interested in looking at only the failed test specs/suites
+- `omit-traces`: use this if you are interested in the failure messages only and not the stack trace
+- `error-reports-only`: use this if you want to send data of only the failed test specs/suites from the browser
+- `omit-report-traces`: use this if you want to not send stack traces of failures from the browser
+
+First two are aimed at removing clutter in the output. Next two are aimed at reducing the size of test results data sent by browser.
