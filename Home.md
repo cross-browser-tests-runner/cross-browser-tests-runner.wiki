@@ -18,3 +18,7 @@ Following are detailed wikis around various executable binaries:
 - [cbtr-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90init): Binary that generates test settings file given an input browsers YAML file
 - [cbtr-testem-browserstack-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90browserstack%E2%80%90init): Binary that helps your generate `testem.json` for testing on BrowserStack
 - [cbtr-testem-saucelabs-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90saucelabs%E2%80%90init): Binary that helps your generate `testem.json` for testing on SauceLabs
+
+Following are pages about internal components:
+- [Server](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Server): About the test server
+- [Native Runner](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Native-Runner): About the in-built unit and selenium tests runner
