@@ -22,6 +22,7 @@ Welcome to the cross-browser-tests-runner wiki!
 - [cbtr-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90init): Binary that generates test settings file given an input browsers YAML file
 - [cbtr-testem-browserstack-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90browserstack%E2%80%90init): Binary that helps your generate `testem.json` for testing on BrowserStack
 - [cbtr-testem-saucelabs-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90saucelabs%E2%80%90init): Binary that helps your generate `testem.json` for testing on SauceLabs
+- [cbtr-testem-crossbrowsertesting-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90crossbrowsertesting%E2%80%90init): Binary that helps you generate `testem.json` for testing on CrossBrowserTesting
 
 ## Components
 
