@@ -1,58 +1,57 @@
 - [Overview](#overview)
 - [Local Configuration Files](#local-configuration-files)
 - [Updating Configuration](#updating-configuration)
-- [Aliases](#aliases)
-- [JS and Selenium Browsers](#js-and-selenium-browsers)
-- [Browser Versions vs Device Names](#browser-versions-vs-device-names)
+- [Standard Names & Conversions](#standard-names--conversions)
+- [JS & Selenium Browsers](#js--selenium-browsers)
+- [Capabilities & Conditions](#capabilities--conditions)
 
 ## Overview
-Cross-browser testing platforms e.g. BrowserStack, SauceLabs etc. keep changing the browsers/platforms combinations they support. Some old ones may be removed from the platform, or some new ones would be added over time.
 
-To easily manage and adapt your tests to such changes, cross-browser-tests-runner has tools to fetch the supported browsers/platforms configuration of each testing platform and store them locally. The browsers/platforms specified in your tests are validated against the locally stored configuration files.
+Cross-browser testing platforms have very different configurations in browsers/platforms supported, selenium/appium capabilities and various intricacies involved with these values. Another important aspect is that these change over time.
+
+To test with multiple platforms, one needs to understand these details separately for each of these platforms and keep a tab on how these change. Cross-browser-tests-runner aims to make it easy to test across different platforms by abstracting these details beneath a simpler interface, which begins with representing each platform's configuration details through values and rules (as applicable) stored into local config files.
 
 ## Local Configuration Files
 
 The `./node_modules/cross-browser-tests-runner/conf` directory contains these:
-- **cbtr-conf.json**: summary of operating systems and browsers supported across all cross-browser testing platforms
-- **browserstack-conf.json**: browsers and operating systems supported by BrowserStack
-- **saucelabs-conf.json**: browsers and operating systems supported by SauceLabs
+- Platform-specific browsers/operating systems, capabilities and configuration rules/conditions
+    - **browserstack-conf.json**
+    - **saucelabs-conf.json**
+    - **crossbrowsertesting-conf.json**
+- Common/Generic config information:
+    - **cbtr-conf.json**: pre-v1.0 this file had significant common details. Post-v1.0 it has very little details and may be removed in later releases.
 
 ## Updating Configuration
 
-Replace `{platform}` in the command below with any of the following: `browserstack`, `saucelabs`.
+Replace `{platform}` in the command below with any of: `browserstack`, `saucelabs`, `crossbrowsertesting`.
 ```bash
 $ ./node_modules/.bin/cbtr-{platform}-update
 ```
 
-## Aliases
+## Standard Names & Conversions
 
-Cross-browser testing platforms use different names/acronyms for various browsers and operating systems. Cross-browser-tests-runner provides aliases such that when writing a test you can use a standard name e.g. `Internet Explorer` when it is referred to as `ie` by BrowserStack, and `internet explorer` by SauceLabs. While running your tests, the conversion into platform-specific names is internally done by cross-browser-tests-runner. This helps you avoid figuring out the browser/platform nomenclature per cross-browser testing platform.
+Each cross-browser testing platform uses its own browser and OS names and from case-to-case there are intricate details as follows:
+- SauceLabs uses 'Browser' as the browser name for all Android appium tests
+- BrowserStack uses iphone or ipad name for Mobile Safari on iphones and ipads respectively
 
-The mappings of aliases into their platform-specific names are available in the platform configuration files.
+Cross-browser-tests-runner helps you specify your test configuration using standard/uniform browser/operating system names (See [Browsers YAML File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Browers-YAML-File)). The conversions from standard/uniform names is done internally using the conversions available in Platform Configuration files.
 
-## JS and Selenium Browsers
+## JS & Selenium Browsers
 
-Some cross-browser testing platforms provide different browsers for JavaScript unit testing and Selenium testing. This is taken into account, and the configuration files store `JS` and `Selenium` browsers of each platform separately. This helps you avoid figuring out the details, and to write your tests you can refer to the configuration files directly.
+Some cross-browser testing platforms provide different browsers for JavaScript unit testing and Selenium testing. This is taken into account, and the configuration files store `JS` and `Selenium` browsers of each platform separately.
 
 - `JS` browsers: for writing JavaScript unit tests using testing frameworks
 - `Selenium` browsers: for writing Selenium-based tests
 
-## Browser Versions vs Device Names
+## Capabilities & Conditions
 
-Cross-browser testing platforms typically specify desktop and mobile browsers differently.
+Apart from browser, browser version, os, os version and device capabilities, which provide the unique identification of a browser, there are several capabilities e.g. selenium version, appium version, resolution, orientation etc. and each platform has its own intricacies e.g.
 
-For desktop browsers (accessed through Selenium) the following primary parameters are used:
-- OS
-- OS version
-- browser name
-- browser version
+- Selenium version for OS X Snow Leopard has to be < 2.47.1 on BrowserStack
+- Capturing console logs is supported only for Chrome on BrowserStack
+- Different platforms have different screen resolutions available, and different sets of them for different operating systems or devices
+- Selenium version has to be < 3.0.0 on SauceLabs if it's not Chrome/Firefox on Windows/OS X (and that's one of the conditions)
+- SauceLabs allows specific sets of appium versions with each device
+- The Gecko driver (for Firefox) has specific values depending on the Selenium version used on BrowserStack
 
-For mobile browsers (accessed through Appium) the following primary parameters are used:
-- OS
-- OS version
-- browser name
-- device name
-
-So the parameters that differ are "browser version" and "device name". This design goes with the fact that on mobile platforms, mostly only the native browser is available to test and versions of native browsers are tied up with the mobile OS version, unlike a desktop OS where multiple versions of different browsers are made available for testing. Also, mobile testing includes testing on multiple devices unlike desktop testing.
-
-The configuration files organize the browser details data keeping this structure in mind.
+The Platform Configuration files represent all these capabilities and conditions using a novel JSON-based syntax that represents the conditions using rules. The test configurations written by you are parsed and validated against the information in the files, so that you can avoid errors.
