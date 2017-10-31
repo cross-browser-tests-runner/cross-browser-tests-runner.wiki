@@ -2,6 +2,7 @@
     - [Environment Settings](#environment-settings)
         - [BrowserStack](#browserstack)
         - [SauceLabs](#saucelabs)
+        - [CrossBrowserTesting](#crossbrowsertesting)
     - [Update Supported Browsers (Optional)](#update-supported-browsers-optional)
     - [Specify Your Browsers](#specify-your-browsers)
     - [Generate Test Settings](#generate-test-settings)
@@ -19,8 +20,8 @@
 ```bash
 $ export BROWSERSTACK_USERNAME=<your-browserstack-username>
 $ export BROWSERSTACK_ACCESS_KEY=<your-browserstack-access-key>
-
 ```
+
 #### SauceLabs
 
 ```bash
@@ -28,11 +29,18 @@ $ export SAUCE_USERNAME=<your-saucelabs-username>
 $ export SAUCE_ACCESS_KEY=<your-saucelabs-access-key>
 ```
 
+#### CrossBrowserTesting
+
+```bash
+$ export CROSSBROWSERTESTING_USERNAME=<your-crossbrowsertesting-username>
+$ export BROWSECROSSBROWSERTESTINGRSTACK_ACCESS_KEY=<your-crossbrowsertesting-access-key>
+```
+
 ### Update Supported Browsers (Optional)
 
 See [Platform Configuration](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Platform-Configuration) for the significance and details of this step.
 
-Replace `{platform}` in the command below with any of: `browserstack`, `saucelabs`.
+Replace `{platform}` in the command below with any of: `browserstack`, `saucelabs`, `crossbrowsertesting`.
 
 ```bash
 $ ./node_modules/.bin/cbtr-{platform}-update
@@ -43,8 +51,9 @@ $ ./node_modules/.bin/cbtr-{platform}-update
 See [Browsers YAML File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Browsers-YAML-File) for details on how to specify browsers for your tests.
 
 Here is a list of few sample files you can use, if you want to understand the format later:
-- BrowserStack sample: `./node_modules/cross-browser-tests-runner/samples/.cbtr-browsers-browserstack.yml`
-- SauceLabs sample: `./node_modules/cross-browser-tests-runner/samples/.cbtr-browsers-saucelabs.yml`
+- BrowserStack sample: `./node_modules/cross-browser-tests-runner/samples/yml/browserstack.yml`
+- SauceLabs sample: `./node_modules/cross-browser-tests-runner/samples/yml/saucelabs.yml`
+- CrossBrowserTesting sample: `./node_modules/cross-browser-tests-runner/samples/yml/crossbrowsertesting.yml`
 
 ### Generate Test Settings
 
@@ -83,7 +92,7 @@ See [Server](https://github.com/cross-browser-tests-runner/cross-browser-tests-r
 
 Generate the Testem configuration file `testem.json` for your platform.
 
-Replace {platform} in the command below with one of: `browserstack`, `saucelabs`
+Replace {platform} in the command below with one of: `browserstack`, `saucelabs`, `crossbrowsertesting`.
 
 ```bash
 $ ./node_modules/.bin/cbtr-testem-{platform}-init --input <path-to-settings-file> --output <path-to-testem-json>
@@ -95,6 +104,7 @@ See the following for details on platform-specific executable binaries for gener
 
 - `BrowserStack`: [cbtr-testem-browserstack-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90browserstack%E2%80%90init)
 - `SauceLabs`: [cbtr-testem-saucelabs-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90saucelabs%E2%80%90init)
+- `CrossBrowserTesting`: [cbtr-testem-crossbrowsertesting-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90testem%E2%80%90crossbrowsertesting%E2%80%90init)
 
 Run the cross-browser-tests-runner server using the following command:
 
