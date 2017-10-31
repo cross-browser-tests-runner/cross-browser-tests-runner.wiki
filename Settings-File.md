@@ -3,7 +3,7 @@
     - [Examples](#examples)
         - [JavaScript Unit Testing](#javascript-unit-testing)
         - [Selenium Testing](#selenium-testing)
-    - [Values](#values)
+    - [Parameters](#parameters)
     - [capabilities](#capabilities)
     - [server](#server)
     - [parallel](#parallel)
@@ -12,17 +12,15 @@
 
 ## Overview
 
-Cross-browser-tests-runner abstracts details of all integrated entities - cross-browser testing platform, third party unit test runners etc. under a uniform user interface, so that you can focus on writing your tests and get to test around all combinations of the integrated entities e.g. JavaScript unit tests on SauceLabs using Testem, Selenium tests on BrowserStack using in-built Native Runner etc. quickly. Having a uniform interface also means low efforts to spend on managing your tests.
-
-Here is a build-up towards the need of a 'Settings file' towards the above objective.
+Here is a summary of 2 entities of cross-browser-tests-runrer created towards the aim of providing a uniform/standard interface across various cross-browser testing platforms:
 
 1. As one can see in [Platform Configuration](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Platform-Configuration), since different cross-browser testing platform use different names for browsers and OSes, cross-browser-tests-runner helps your write your tests using uniform browser and platform name aliases, and would convert them to platform-specific names internally.
-2. To improve efficiency in writing your test configuration, you write browsers involved in your tests in a [Browsers YAML file](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Browers-YAML-File) in a smart and compact format, using the uniform aliases from above.
+2. To improve efficiency in writing your test configuration, you write browsers involved in your tests in a [Browsers YAML file](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Browsers-YAML-File) in a smart and compact format, using the uniform aliases from above.
 
-The 'Settings File' is the third link of the above chain. It is a JSON format file that is generated based on the browsers YAML file. It eventually contains other details of your tests e.g. unit testing framework, the test file paths etc. It serves the following purposes:
+The 'Settings File' is the third link of the above chain. It is a JSON format file that is generated based on the browsers YAML file (using [cbtr-init](#https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90init)). It eventually contains other details of your tests e.g. unit testing framework, the test file paths etc. It serves the following purposes:
 
 1. Provides test settings for the in-built JavaScript unit tests and Selenium tests runner
-2. Serves as the common input file to generate multiple third party unit tests runner settings file e.g. testem.json, using executable binaries provided by cross-browser-tests-runner. This is in line with the objective of abstracting integrated entities. Since each third party unit tests runner have their own configuration syntax, generating each of them from a common settings file helps with better efficiency and reducing management efforts.
+2. Serves as the common input file to generate multiple third party unit tests runner settings file e.g. testem.json, using executable binaries provided by cross-browser-tests-runner. Since each third-party unit tests runner has their own configuration syntax, generating each of them from a common settings file helps reducing efforts.
 
 ## Format
 ### Examples
@@ -41,7 +39,7 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
           "os": "Windows",
           "osVersion": "7",
           "browser": "Chrome",
-          "browserVersion": "40.0"
+          "browserVersion": "32.0"
         },
         {
           "os": "iOS",
@@ -49,22 +47,37 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
           "browser": "Mobile Safari",
           "browserVersion": null,
           "device": "iPad 3rd (6.0)"
-        }
-      ]
+        }      ]
     },
     "SauceLabs": {
       "JS": [
         {
           "os": "Windows",
-          "osVersion": "8",
+          "osVersion": "7",
           "browser": "Chrome",
-          "browserVersion": "43.0"
+          "browserVersion": "32.0"
         },
         {
-          "os": "Linux",
-          "osVersion": null,
-          "browser": "Android Browser",
-          "browserVersion": "4.4"
+          "os": "OS X",
+          "osVersion": "Sierra",
+          "browser": "Mobile Safari",
+          "browserVersion": "10.3"
+        }
+      ]
+    },
+    "CrossBrowserTesting": {
+      "JS": [
+        {
+          "os": "Android",
+          "osVersion": "7.0",
+          "browser": "Dolphin Mobile",
+          "browserVersion": "12.0"
+        },
+        {
+          "os": "OS X",
+          "osVersion": "Sierra",
+          "browser": "Safari",
+          "browserVersion": "10.0"
         }
       ]
     }
@@ -83,9 +96,16 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
       "localIdentifier": "native-functional-tests",
       "build": "native-runner-build",
       "test": "native-runner-functional-test",
-      "framework": "custom",
       "timeout": 90,
       "screenshots": true
+    },
+    "CrossBrowserTesting": {
+      "local": true,
+      "build": "native-runner-build",
+      "test": "native-runner-functional-test",
+      "project": "cross-browser-tests-runner/cross-browser-tests-runner",
+      "screenshots": true,
+      "timeout": 90
     }
   },
   "server": {
@@ -94,7 +114,8 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
   },
   "parallel": {
     "BrowserStack": 2,
-    "SauceLabs": 5
+    "SauceLabs": 5,
+    "CrossBrowserTesting": 5
   }
 }
 ```
@@ -109,25 +130,25 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
     "BrowserStack": {
       "Selenium": [
         {
-          "os": "Mac OSX",
+          "os": "OS X",
           "osVersion": "Mavericks",
           "browser": "Firefox",
-          "browserVersion": "37.0"
+          "browserVersion": "39.0"
         },
         {
-          "os": "iOS",
-          "osVersion": "8.3",
-          "browser": "Mobile Safari iPad",
+          "os": "Android",
+          "osVersion": "4.0",
+          "browser": "Android Browser",
           "browserVersion": null,
-          "device": "iPad Air"
+          "device": "Motorola Razr"
         }
       ]
     },
     "SauceLabs": {
       "Selenium": [
         {
-          "os": "Mac OSX",
-          "osVersion": "10.9",
+          "os": "OS X",
+          "osVersion": "Mavericks",
           "browser": "Chrome",
           "browserVersion": "33.0"
         },
@@ -137,6 +158,29 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
           "browser": "Android Browser",
           "browserVersion": null,
           "device": "Android Emulator"
+        },
+        {
+          "os": "iOS",
+          "osVersion": "8.3",
+          "browser": "Safari",
+          "browserVersion": null,
+          "device": "iPhone 6 Plus Simulator"
+        }
+      ]
+    },
+    "CrossBrowserTesting": {
+      "Selenium": [
+        {
+          "os": "OS X",
+          "osVersion": "Yosemite",
+          "browser": "Firefox",
+          "browserVersion": "39.0"
+        },
+        {
+          "os": "Windows",
+          "osVersion": "8.1",
+          "browser": "Internet Explorer",
+          "browserVersion": "11.0"
         }
       ]
     }
@@ -157,6 +201,13 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
       "build": "native-runner-build",
       "test": "native-runner-functional-test",
       "project": "cross-browser-tests-runner/cross-browser-tests-runner",
+      "timeout": 120
+    },
+    "CrossBrowserTesting": {
+      "local": true,
+      "build": "native-runner-build",
+      "test": "native-runner-functional-test",
+      "project": "cross-browser-tests-runner/cross-browser-tests-runner",
       "screenshots": true,
       "timeout": 120
     }
@@ -167,12 +218,13 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
   },
   "parallel": {
     "BrowserStack": 2,
-    "SauceLabs": 5
+    "SauceLabs": 5,
+    "CrossBrowserTesting": 5
   }
 }
 ```
 
-### Values
+### Parameters
 
 Parameter|Applies To|Description|Possible Values|Default
 -|-|-|-|-
@@ -181,24 +233,49 @@ Parameter|Applies To|Description|Possible Values|Default
 `limit`|JavaScript unit tests using the in-built native runner|Size limit of data (test reports, and code coverage data) sent by a browser to accept|See [Request Size Limit](https://www.npmjs.com/package/body-parser#limit)|`"4mb"`
 `test_file`|JavaScript unit tests and Selenium tests using the in-built native runner|Path of test HTML file(s), must be relative to root directory of your project (See [Test HTML](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Native-Runner#test-html) for details)|A string or an array of strings - one per test html file|
 `test_script`|Selenium tests|Path of Selenium test script(s), must be relative to root directory of your project (See [Test Script](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Native-Runner#test-script) for details)|A string or an array of strings - one per test script file|
-`browsers`|All testing|The set of browsers to use for your tests - generated by [cbtr-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90init) based on browsers specified in your [Browsers YAML file](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Browers-YAML-File) file||
+`browsers`|All testing|The set of browsers to use for your tests - generated by [cbtr-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90init) based on browsers specified in your [Browsers YAML file](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Browsers-YAML-File) file||
 `capabilities`|All testing|Testing "capabilities" other than browser details - generated with defaults by [cbtr-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90init)|See [capabilities](#capabilities)|See [capabilities](#capabilities)
 `server`|All testing|Server host and port - generated with defaults by [cbtr-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90init)|See [server](#server)|See [server](#server)
 `parallel`|All testing|Number of sessions to run in parallel on a cross-browser testing platform - generated with defaults by [cbtr-init](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/cbtr%E2%80%90init)|See [parallel](#parallel)|See [parallel](#parallel)
 
 ### capabilities
 
-Parameter|Description|Possible Values|Default
--|-|-|-
-`local`|Enforces testing of local pages if set to `true`|`true`,`false`|`true`
-`localIdentifier`|Identifier for tunnel used for local testing|`string` type|
-`screenshots`|Enables taking screenshots if set to `true`, disables if set to false|`true`,`false`|`true` for `BrowserStack`
-`video`|Enables capturing a video of test if set to `true`, disables if set to false|`true`,`false`|
-`timeout`|Timeout for a browser/test session in seconds (**note**: BrowserStack has a minimum 60s timeout requirement)|>0|`120`
-`project`|`username/repo` slug of your project, automatically set if running on Travis, Circle or Appveyor|`string` type|`"anonymous/anonymous"`
-`build`|build id for your tests, automatically set if running on Travis, Circle of Appveyor to commit SHA1|`string` type|Output of `git rev-parse HEAD`
-`test`|Name for your test session (applies to all browser sessions in your tests), automatically set to a unique identifier if running on Travis, Circle or Appveyor|`string` type|A uuid
-`framework`|**SauceLabs only**<br><br>SauceLabs auto-closes JavaScript unit test sessions, which means that the test results do not reach our native runner server breaking functionality. To work around this, we override the SauceLabs framework capability so that SauceLabs does not attempt auto closing the session. The value 'custom' provides us with this desired effect.|`"custom"`|`"custom"`
+Parameter|Platforms|Description|Possible Values|Default
+-|-|-|-|-
+`local`|All|Enforces testing of local pages if set to `true`|`true`,`false`|`true`
+`localIdentifier`|`BrowserStack`<br>`SauceLabs`|Identifier for tunnel used for local testing|`string` type|
+`screenshots`|All|Enables taking screenshots if set to `true`, disables if set to false|`true`,`false`|`true` for `BrowserStack`
+`video`|All|Enables capturing a video of test if set to `true`, disables if set to false|`true`,`false`|
+`timeout`|All|Timeout for a browser/test session in seconds (**note**: BrowserStack has a minimum 60s timeout requirement)|>0|`120`
+`project`|`BrowserStack`|`username/repo` slug of your project, automatically set if running on Travis, Circle or Appveyor|`string` type|`"anonymous/anonymous"`
+`build`|All|build id for your tests, automatically set if running on Travis, Circle of Appveyor to commit SHA1|`string` type|Output of `git rev-parse HEAD`
+`test`|All|Name for your test session (applies to all browser sessions in your tests), automatically set to a unique identifier if running on Travis, Circle or Appveyor|`string` type|A uuid
+`tags`|`SauceLabs`|An array of arbitrary tags for a test|`array` type|
+`customData`|`SauceLabs`|An object with arbitrary key values|`object` type|
+`priority`|`SauceLabs`|To assign higher/lower priority to a test as compared to others|`number` type|
+`parentTunnel`|`SauceLabs`|While using sub-accounts, use this to use parent user's tunnel|`string` type|
+`noServerFailureScreenshots`|`SauceLabs`|Do not take screenshots of selenium script failure points|`true`,`false`|`true`
+`videoUploadOnPass`|`SauceLabs`|Upload video even if a test passes|`true`,`false`|`true`
+`seleniumVersion`|`BrowserStack`<br>`SauceLabs`|Selenium version to use|`string` type|
+`appiumVersion`|`BrowserStack`<br>`SauceLabs`|Appium version to use|`string` type|
+`timezone`|`BrowserStack`<br>`SauceLabs`|Time zone to use for a test|`string` type|
+`captureConsole`|`BrowserStack`|Capture console logs of a test|`string` type|
+`captureNetwork`|`BrowserStack`<br>`CrossBrowserTesting`|Capture network packets of a test|`true`,`false`|`false`
+`captureLogs`|`SauceLabs`|Record logs of a test|`true`,`false`|`true`
+`captureHtml`|`SauceLabs`|Capture HTML output of a test|`true`,`false`|`false`
+`ieNoFlash`|`BrowserStack`|Do not use Flash in Internet Explorer|`true`,`false`|`false`
+`ieDriver`|`BrowserStack`<br>`SauceLabs`|Version of Internet Explorer webdriver|`string` type|
+`ieCompat`|`BrowserStack`|Compatibility level of Internet Explorer|`number` type|
+`iePopups`|`BrowserStack`|Enable pop-ups in Internet Explorer|`true`,`false`|`false`
+`edgePopups`|`BrowserStack`|Enable pop-ups in Edge|`true`,`false`|`false`
+`safariPopups`|`BrowserStack`|Enable pop-ups in Safari|`true`,`false`|`false`
+`safariAllCookies`|`BrowserStack`|Allow all cookies in Safari|`true`,`false`|`true`
+`safariDriver`|`BrowserStack`|Version of Safari webdriver|`string` type|
+`geckoDriver`|`BrowserStack`|Version of gecko (Firefox) driver|`string` type|
+`chromeDriver`|`SauceLabs`|Version of Chrome webdriver|`string` type|
+`automationEngine`|`SauceLabs`|Automation engine to use on devices|`string` type|`Appium`
+`autoAcceptAlerts`|`SauceLabs`|Automatically accept JavaScript created alerts|`true`,`false`|`false`
+`prerun`|`SauceLabs`|An object that describes an executable to run before the test|`object` type|
 
 ### server
 
@@ -215,7 +292,8 @@ No changes in this section are needed unless:
 Parameter|Description|Possible Values|Default
 -|-|-|-
 `BrowserStack`|Number of sessions that can be run in parallel on BrowserStack|>0|`2`
-`SauceLabs`|Number of sessions that can be run in parallel on SauceLabs|>0|`2`
+`SauceLabs`|Number of sessions that can be run in parallel on SauceLabs|>0|`5`
+`CrossBrowserTesting`|Number of sessions that can be run in parallel on CrossBrowserTesting|>0|`5`
 
 ## Multiple Copies
 
@@ -223,4 +301,4 @@ You can have more than one test settings files, if you need to break your work d
 
 ## Samples
 
-`./node_modules/cross-browser-tests-runner/samples/cbtr*.json`
+`./node_modules/cross-browser-tests-runner/samples/cbtr/*/*.json`
