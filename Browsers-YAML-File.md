@@ -1,6 +1,7 @@
 - [Overview](#overview)
 - [Format](#format)
     - [Example](#example)
+    - [Variations](#variations)
     - [Values](#values)
 - [Multiple Copies](#multiple-copies)
 - [Samples](#samples)
@@ -12,57 +13,100 @@ A typical cross-browser test involves running your code on multiple browsers. Sp
 Cross-browser-tests-runner provides you with a compact and smart format in which you can specify the browsers. This helps you manage the browsers to be used in your tests more efficiently.
 
 ## Format
-It's a YAML file with the following format:
-
-```yml
-<Platform>:
-  <Test Type>:
-    <OS>:
-      <OS Version>:
-        <Browser>:
-          - <Browser Versions> | <Devices>
-```
 
 ### Example
 
 ```yml
-BrowserStack:
+CrossBrowserTesting:
   JS:
     Windows:
-      7:
-        Chrome:
-          - 32.0-36.0
-          - "23.0"
-    iOS:
-      "6.0":
-        Mobile Safari:
-          - "iPad 3rd (6.0)"
-          - "iPhone 4S (6.0)"
-  Selenium:
-    Mac OSX:
-      Lion:
-        Firefox:
-          - 23.0-31.0
-          - "36.0"
+      "10":
+        Chrome x64:
+          "45.0-49.0, 54.0":
+            resolution: 1920x1200
     Android:
-      "5.0":
-        Android Browser Selenium:
-          - "Google Nexus 5"
+      "6.0":
+        Dolphin Mobile:
+          "11.5":
+            Android Nexus 9:
+        Maxthon Mobile:
+          "4.3":
+            Android Nexus 9:
+              resolution: 1536x2048
+  Selenium:
+    OS X:
+      El Capitan:
+        Safari:
+          "9.0":
+            resolution: 2560x1440
+    iOS:
+      "9.3":
+        iPhone 6s Plus Simulator, iPad Pro Simulator:
+```
+
+### Variations
+
+The example above illustrates 3 variations of the format.
+
+#### Desktop Browsers
+```yml
+{Platform}:
+  {TestType}:
+    {OS}:
+      {Os Version}:
+        {Browser}:
+          {Browser Versions}:
+            {Properties}
+```
+
+#### Mobile Browsers
+```yml
+{Platform}:
+  {TestType}:
+    {OS}:
+      {Os Version}:
+        {Browser}:
+          {Browser Versions}:
+            {Devices}:
+              {Properties}
+```
+
+#### Single-Version Native Mobile Browsers
+
+There are cases where a mobile device has exactly one browser with either an unspecified or specified versions. In such cases, the browser details must be skipped, and the format looks like the following:
+
+```yml
+{Platform}:
+  {TestType}:
+    {OS}:
+      {Os Version}:
+        {Devices}:
+          {Properties}
 ```
 
 ### Values
 
 Parameter|Values
 -|-
-`Platform`|`BrowserStack`, `SauceLabs`
+`Platform`|`BrowserStack`, `SauceLabs`, `CrossBrowserTesting`
 `Test Type`|`JS`, `Selenium`
 `OS`|Any of the OSes specified in platform-specific configuration for the given `Platform` and `Test Type` e.g. `node_modules/cross-browser-tests-runner/conf/browserstack-conf.json` for `BrowserStack`
 `OS Version`|Any of the versions available for the chosen `OS` in platform-specific configuration
 `Browser`|Any of the browsers available for the chosen `OS Version` in platform-specific configuration
-`Browser Versions`|A list of versions from those available for the chosen `Browser` in platform-specific configuration. As can be seen in the example above, a range of versions can be specified e.g. 12.0-19.0.
-`Devices`|A list of devices from those available for the chosen `Browser` in platform-specific configuration
+`Browser Versions`|A comma-separated list of versions from those available for the chosen `Browser` in platform-specific configuration. As can be seen in the example above, a range of versions can be specified e.g. 12.0-19.0.
+`Devices`|A comma-separated list of devices from those available for the chosen `Browser` in platform-specific configuration
+`Properties`|Capabilities like resolution, orientation etc. from those available for the chosen `Browser`/`Device' in platform-specific configuration. See [Properties](#properties) for details.
 
 > Please use double quotes around numeric values to avoid unwanted errors caused by the YAML parser.
+
+#### Properties
+
+Property|BrowserStack|SauceLabs|CrossBrowserTesting
+-|-|-|-
+deviceType|✗|✓|✗
+resolution|✓|✓|✓
+orientation|✓|✓|✓
+isPhysicalDevice|✓|✗|✗
 
 ## Multiple Copies
 
@@ -70,4 +114,4 @@ You can create this file anywhere in your project, and you can have multiple suc
 
 ## Samples
 
-`./node_modules/cross-browser-tests-runner/samples/.cbtr-browsers*.yml`
+`./node_modules/cross-browser-tests-runner/samples/yml/*.yml`
