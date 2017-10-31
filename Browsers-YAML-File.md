@@ -73,7 +73,7 @@ The example above illustrates 3 variations of the format.
 
 #### Single-Version Native Mobile Browsers
 
-There are cases where a mobile device has exactly one browser with either an unspecified or specified versions. In such cases, the browser details must be skipped, and the format looks like the following:
+There are cases where a mobile device has exactly one browser that either has exactly one version or has a null version. In such cases, the browser details **must** be skipped, and the format looks like the following:
 
 ```yml
 {Platform}:
