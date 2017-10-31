@@ -36,8 +36,8 @@ If the `--config` option is not provided, or there are no browsers/testing infor
 
 The server runs all the tests and exits if the following are provided in the input settings file:
 
-- JS browsers and `test_file` parameters, or
-- Selenium browsers, `test_file`, and `test_script` parameters
+- JS browsers and [`test_file`](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters) parameters, or
+- Selenium browsers, [`test_file`](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters), and [`test_script`](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters) parameters
 
 ## Usage
 
