@@ -72,14 +72,14 @@ Since this is done by code injected by Native Runner, this is not available with
 
 ### Test Retries
 
-Sometimes, test result reporting fails even with all above mechanisms in place. Native Runner retries tests for which no results were reported if a non-zero `retries` parameter is provided in [Settings File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File).
+Sometimes, test result reporting fails even with all above mechanisms in place. Native Runner retries tests for which no results were reported if a non-zero [`retries`](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters) parameter is provided in [Settings File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File).
 
 ## JavaScript Unit Testing
 ### Test HTML
 
 Unlike Testem that generates the test HTML, one needs to write a test HTML file when using Native Runner. Following sections provide samples that show the structure the test HTML file needs to have.
 
-A test can use more than test HTML files. The `test_file` parameter in [Settings File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File) specified test HTML file(s) to use.
+A test can use more than test HTML files. The [`test_file`](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters) parameter in [Settings File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File) specified test HTML file(s) to use.
 
 #### Jasmine 1.x
 
@@ -117,7 +117,7 @@ Use the following sample and replace the annotated lines in the sample with your
 ## Selenium Testing
 ### Test Script
 
-For Selenium Testing, one needs to write the test code in a file and provide its path in `test_script` parameter in [Settings File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File).
+For Selenium Testing, one needs to write the test code in a file and provide its path in [`test_script`](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters) parameter in [Settings File](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File).
 
 #### Sample
 The following sample shows the structure of a test script file.
