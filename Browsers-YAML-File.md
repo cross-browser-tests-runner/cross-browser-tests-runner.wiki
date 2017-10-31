@@ -102,12 +102,12 @@ Parameter|Values
 
 #### Properties
 
-Property|BrowserStack|SauceLabs|CrossBrowserTesting
--|-|-|-
-deviceType|✗|✓|✗
-resolution|✓|✓|✓
-orientation|✓|✓|✓
-isPhysicalDevice|✓|✗|✗
+Property|Values|BrowserStack|SauceLabs|CrossBrowserTesting
+-|-|-|-|-
+`deviceType`|`phone`<br>`tablet`|✗|✓|✗
+`resolution`|`string` type|✓|✓|✓
+`orientation`|`portrait`<br>`landscape`|✓|✓|✓
+`isPhysicalDevice`|`true`<br>`false`|✓|✗|✗
 
 ## Multiple Copies
 
