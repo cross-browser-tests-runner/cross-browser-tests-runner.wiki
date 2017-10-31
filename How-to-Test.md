@@ -75,8 +75,8 @@ First complete the [Initial Common Steps](#initial-common-steps), as applicable.
 
 To run your tests using [Native Runner](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Native-Runner), add the following parameters in your test settings file:
 
-- [framework](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#values) - the JavaScript unit test framework used in your tests
-- [test_file](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#values) - the local HTML file that your test would open (See [Test HTML](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Native-Runner#test-html))
+- [framework](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters) - the JavaScript unit test framework used in your tests
+- [test_file](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters) - the local HTML file that your test would open (See [Test HTML](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Native-Runner#test-html))
 
 Run the following:
 
@@ -124,8 +124,8 @@ First complete the [Initial Common Steps](#initial-common-steps), as applicable.
 
 Add the following parameters in the test settings file:
 
-- [test_file](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#values) - the local HTML file that your test would open
-- [test_script](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#values) - a file that contains your Selenium test script (See [Test Script](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Native-runner#test-script))
+- [test_file](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters) - the local HTML file that your test would open
+- [test_script](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Settings-File#parameters) - a file that contains your Selenium test script (See [Test Script](https://github.com/cross-browser-tests-runner/cross-browser-tests-runner/wiki/Native-runner#test-script))
 
 Run the cross-browser-tests-runner server using the following command:
 
