@@ -2,7 +2,8 @@
 - [Format](#format)
     - [Example](#example)
     - [Variations](#variations)
-    - [Values](#values)
+    - [Parameters](#parameters)
+        - [Properties](#properties)
 - [Multiple Copies](#multiple-copies)
 - [Samples](#samples)
 
@@ -84,7 +85,7 @@ There are cases where a mobile device has exactly one browser that either has ex
           {Properties}
 ```
 
-### Values
+### Parameters
 
 Parameter|Values
 -|-
