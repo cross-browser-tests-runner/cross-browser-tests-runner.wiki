@@ -22,5 +22,5 @@ As can be seen in the usage section above, defaults can be used for command line
 
 Parameter|Default value
 -|-
--i\|--input|`.cbtr-browsers.yml` file in root directory of your project
--o\|--output|`cbtr.json` file in root directory of your project
+`-i\|--input`|`.cbtr-browsers.yml` file in root directory of your project
+`-o\|--output`|`cbtr.json` file in root directory of your project
