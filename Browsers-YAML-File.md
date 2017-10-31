@@ -96,7 +96,7 @@ Parameter|Values
 `Browser`|Any of the browsers available for the chosen `OS Version` in platform-specific configuration
 `Browser Versions`|A comma-separated list of versions from those available for the chosen `Browser` in platform-specific configuration. As can be seen in the example above, a range of versions can be specified e.g. 12.0-19.0.
 `Devices`|A comma-separated list of devices from those available for the chosen `Browser` in platform-specific configuration
-`Properties`|Capabilities like resolution, orientation etc. from those available for the chosen `Browser`/`Device' in platform-specific configuration. See [Properties](#properties) for details.
+`Properties`|Capabilities like resolution, orientation etc. from those available for the chosen `Browser`/`Device` in platform-specific configuration. See [Properties](#properties) for details.
 
 > Please use double quotes around numeric values to avoid unwanted errors caused by the YAML parser.
 
