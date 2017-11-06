@@ -101,6 +101,7 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
     },
     "CrossBrowserTesting": {
       "local": true,
+      "localIdentifier": "native-functional-tests",
       "build": "native-runner-build",
       "test": "native-runner-functional-test",
       "project": "cross-browser-tests-runner/cross-browser-tests-runner",
@@ -205,6 +206,7 @@ The 'Settings File' is the third link of the above chain. It is a JSON format fi
     },
     "CrossBrowserTesting": {
       "local": true,
+      "localIdentifier": "native-functional-tests",
       "build": "native-runner-build",
       "test": "native-runner-functional-test",
       "project": "cross-browser-tests-runner/cross-browser-tests-runner",
@@ -243,7 +245,7 @@ Parameter|Applies To|Description|Possible Values|Default
 Parameter|Platforms|Description|Possible Values|Default
 -|-|-|-|-
 `local`|All|Enforces testing of local pages if set to `true`|`true`,`false`|`true`
-`localIdentifier`|`BrowserStack`<br>`SauceLabs`|Identifier for tunnel used for local testing|`string` type|
+`localIdentifier`|All|Identifier for tunnel used for local testing|`string` type|
 `screenshots`|All|Enables taking screenshots if set to `true`, disables if set to false|`true`,`false`|`true` for `BrowserStack`
 `video`|All|Enables capturing a video of test if set to `true`, disables if set to false|`true`,`false`|
 `timeout`|All|Timeout for a browser/test session in seconds (**note**: BrowserStack has a minimum 60s timeout requirement)|>0|`120`
